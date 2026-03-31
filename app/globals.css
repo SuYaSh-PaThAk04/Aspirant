@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+
+@import "tailwindcss";
+
+
+:root {
+  --purple-deep: #0d0520;
+  --purple-dark: #160835;
+  --purple-mid: #2d1b69;
+  --purple-accent: #7c3aed;
+  --purple-light: #a78bfa;
+  --purple-glow: #c4b5fd;
+  --white: #ffffff;
+  --text-muted: #a094c7;
+}
