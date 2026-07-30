@@ -1,15 +1,190 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
-
 @import "tailwindcss";
 
+/* =========================================================
+   Aspirant Adda — Design System
+   Single source of truth for color, type, and surfaces.
+   ========================================================= */
+
+@theme {
+  --font-sans: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: var(--font-heading), "Poppins", system-ui, sans-serif;
+
+  --color-brand: #867aff;
+  --color-brand-hover: #6a52e0;
+  --color-brand-deep: #3c32a0;
+  --color-brand-dark: #160835;
+  --color-brand-mid: #2d1b69;
+  --color-brand-light: #a78bfa;
+  --color-brand-glow: #c4b5fd;
+  --color-brand-soft: #f4f0ff;
+
+  --color-ink: #111118;
+  --color-ink-muted: #8a8a94;
+  --color-ink-subtle: #a6a6b0;
+
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f9fb;
+  --color-box-bg: #f8f9fb;
+  --color-box-border: #e4e7ec;
+  --color-grey-1: #8a8a94;
+  --color-grey-2: #a6a6b0;
+  --color-grey-3: #c2c2cc;
+}
 
 :root {
+  /* Brand */
+  --brand: #867aff;
+  --brand-hover: #6a52e0;
+  --brand-deep: #3c32a0;
+  --brand-dark: #160835;
+  --brand-mid: #2d1b69;
+  --brand-light: #a78bfa;
+  --brand-glow: #c4b5fd;
+  --brand-soft: #f4f0ff;
+
+  /* Legacy aliases (keep older sections working) */
   --purple-deep: #0d0520;
   --purple-dark: #160835;
   --purple-mid: #2d1b69;
-  --purple-accent: #7c3aed;
+  --purple-accent: #867aff;
   --purple-light: #a78bfa;
   --purple-glow: #c4b5fd;
+
+  /* Text */
+  --ink: #111118;
+  --ink-muted: #8a8a94;
+  --text-muted: #8a8a94;
+
+  /* Surfaces */
   --white: #ffffff;
-  --text-muted: #a094c7;
+  --surface: #ffffff;
+  --surface-muted: #f8f9fb;
+  --box-bg: #f8f9fb;
+  --box-border: #e4e7ec;
+  --grey-1: #8a8a94;
+  --grey-2: #a6a6b0;
+  --grey-3: #c2c2cc;
+
+  /* Type */
+  --font-body: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-heading: var(--font-poppins), "Poppins", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: inherit;
+}
+
+/* Utility helpers */
+.font-display {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.text-brand {
+  color: var(--brand);
+}
+
+.bg-brand {
+  background-color: var(--brand);
+}
+
+.bg-brand-deep {
+  background-color: var(--brand-deep);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--brand-glow) 0%, var(--brand-light) 45%, var(--brand) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Ambient page glows */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 7s ease-in-out infinite;
+}
+
+.section-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.section-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-glow-pulse,
+  .animate-float,
+  .animate-float-slow {
+    animation: none;
+  }
+
+  .section-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

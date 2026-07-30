@@ -73,13 +73,17 @@ export default function HeroSection() {
     textShadow: "0 2px 24px rgba(0,0,0,0.25)",
   }}
 >
+  <span style={{ color: "#ffffff" }}>
   India's First{" "}
-  <span style={{ fontWeight: 700 }}>
+  </span>
+  <span style={{ fontWeight: 700, color: "#ffffff" }}>
     Social-Marketplace
   </span>
   <br />
+  <span style={{ color: "#ffffff" }}>
   for{" "}
-  <span style={{ fontWeight: 700 }}>
+  </span>
+  <span style={{ fontWeight: 700, color: "#ffffff" }}>
     Exam Aspirants
   </span>
 </h1>
