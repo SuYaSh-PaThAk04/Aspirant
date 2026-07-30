@@ -49,7 +49,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <div className="flex items-center gap-3">
           <img
-            src="/logo.png"
+            src="/Logo.png"
             alt="Aspirant Adda Logo"
             style={{ width: 40, height: 40, objectFit: "contain" }}
           />
