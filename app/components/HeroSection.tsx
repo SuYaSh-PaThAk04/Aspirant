@@ -120,78 +120,78 @@ export default function HeroSection() {
         </div>
       </div>
 
-<div className="relative z-20 flex items-center justify-center gap-6 px-4 w-full max-w-5xl mx-auto"
-      style={{ marginTop: "auto", marginBottom: "-210px" }}>
+      <div
+        className="relative z-20 mx-auto mt-auto hidden w-full max-w-5xl items-center justify-center gap-6 px-4 md:flex"
+        style={{ marginBottom: "-210px" }}
+      >
+        <div
+          className="relative"
+          style={{
+            width: "clamp(160px, 22vw, 260px)",
+          }}
+        >
+          <div
+            className="overflow-hidden rounded-[2.5rem] bg-black p-[6px]"
+            style={{
+              transform: "translateY(10px)",
+            }}
+          >
+            <Image
+              src="/Hero-images/Left-Mob.jpg"
+              alt="Webinars Screen"
+              width={260}
+              height={640}
+              className="h-auto w-full rounded-[2rem]"
+            />
+          </div>
+        </div>
 
-  <div
-    className="relative"
-    style={{
-      width: "clamp(160px, 22vw, 260px)",
-    }}
-  >
-    <div
-      className="rounded-[2.5rem] overflow-hidden bg-black p-[6px]"
-      style={{
-        transform: "translateY(10px)" 
-      }}
-    >
-      <Image
-        src="/Hero-images/Left-Mob.jpg"
-        alt="Webinars Screen"
-        width={260}
-        height={640}
-        className="w-full h-auto rounded-[2rem]"
-      />
-    </div>
-  </div>
+        <div
+          className="relative z-10"
+          style={{
+            width: "clamp(180px, 26vw, 320px)",
+          }}
+        >
+          <div
+            className="overflow-hidden rounded-[2.5rem] bg-black p-[6px]"
+            style={{
+              boxShadow:
+                "0 40px 100px rgba(0,0,0,0.6), 0 0 40px rgba(120,100,255,0.25)",
+              transform: "translateY(0px)",
+            }}
+          >
+            <Image
+              src="/Hero-images/Mi-Mob.jpg"
+              alt="Home Feed Screen"
+              width={320}
+              height={640}
+              className="h-auto w-full rounded-[2rem]"
+            />
+          </div>
+        </div>
 
-  <div
-    className="relative z-10"
-    style={{
-      width: "clamp(180px, 26vw, 320px)",
-    }}
-  >
-    <div
-      className="rounded-[2.5rem] overflow-hidden bg-black p-[6px]"
-      style={{
-        boxShadow:
-          "0 40px 100px rgba(0,0,0,0.6), 0 0 40px rgba(120,100,255,0.25)",
-          transform: "translateY(0px)" 
-      }}
-    >
-      <Image
-        src="/Hero-images/Mi-Mob.jpg"
-        alt="Home Feed Screen"
-        width={320}
-        height={640}
-        className="w-full h-auto rounded-[2rem]"
-      />
-    </div>
-  </div>
-
-  <div
-    className="relative"
-    style={{
-      width: "clamp(160px, 22vw, 260px)",
-    }}
-  >
-    <div
-      className="rounded-[2.5rem] overflow-hidden bg-black p-[6px]"
-      style={{
-       transform: "translateY(10px)" 
-      }}
-    >
-      <Image
-        src="/Hero-images/Right-Mob.png"
-        alt="Courses Screen"
-        width={260}
-        height={640}
-        className="w-full h-auto rounded-[2rem]"
-      />
-    </div>
-  </div>
-
-</div>
+        <div
+          className="relative"
+          style={{
+            width: "clamp(160px, 22vw, 260px)",
+          }}
+        >
+          <div
+            className="overflow-hidden rounded-[2.5rem] bg-black p-[6px]"
+            style={{
+              transform: "translateY(10px)",
+            }}
+          >
+            <Image
+              src="/Hero-images/Right-Mob.png"
+              alt="Courses Screen"
+              width={260}
+              height={640}
+              className="h-auto w-full rounded-[2rem]"
+            />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
