@@ -67,29 +67,52 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
 
   const testimonials = [
     {
-      name: "Saumya Singh",
-      text: "Its An Amazing App For Upsc Or State Examination Aspirants. What Makes It Best Is The Availability Of Quality Mentors For Free Of Cost. You Can Also Buy Amazing Courses From Inside App Only At Decent Prices. Its An Amazing App For Upsc Or State Examination Aspirants. What Makes It Best Is The Availability Of Quali...",
-      rating: 4,
-    },
-    {
-      name: "Saumya Singh",
-      text: "Its An Amazing App For Upsc Or State Examination Aspirants. What Makes It Best Is The Availability Of Quality Mentors For Free Of Cost. You Can Also Buy Amazing Courses From Inside App Only At Decent Prices. Its An Amazing App For Upsc Or State Examination Aspirants. What Makes It Best Is The Availability Of Quali...",
-      rating: 4,
-    },
-    {
-      name: "Saumya Singh",
-      text: "Its An Amazing App For Upsc Or State Examination Aspirants. What Makes It Best Is The Availability Of Quality Mentors For Free Of Cost. You Can Also Buy Amazing Courses From Inside App Only At Decent Prices. Its An Amazing App For Upsc Or State Examination Aspirants. What Makes It Best Is The Availability Of Quali...",
-      rating: 4,
-    },
-    {
-      name: "Nikita Yadav",
-      text: "Great community quality. No spam, no distractions. Just preparation-focused conversations, peer accountability, and practical study planning.",
+      name: "Rohan Sharma",
+      exam: "UPSC Aspirant",
+      city: "Delhi",
+      image: "/indian images person/pexels-mouli-ghosh-615183603-17394327 1.png",
+      text: "Mentors on Aspirant Adda actually reply. My GS doubts get cleared the same day, and the feed stays focused on prep — no distractions.",
       rating: 5,
     },
     {
-      name: "Harsh Rajput",
-      text: "I bought curated resources from inside the app and saved a lot of time. Everything feels optimized for exam prep, not just social engagement.",
+      name: "Rahul Mehta",
+      exam: "SSC CGL",
+      city: "Ahmedabad",
+      image: "/indian images person/atul-kumar-8OikdXQa1vE-unsplash 1.png",
+      text: "Course reviews helped me avoid wasting money. I compared options, asked seniors, and enrolled with confidence.",
+      rating: 5,
+    },
+    {
+      name: "Gurpreet Singh",
+      exam: "State PCS",
+      city: "Chandigarh",
+      image: "/indian images person/pexels-ketut-subiyanto-4307869 1.png",
+      text: "1v1 quizzes keep me consistent. Competing with peers daily has improved my speed and accuracy more than solo mock tests.",
+      rating: 5,
+    },
+    {
+      name: "Aman Verma",
+      exam: "Banking",
+      city: "Jaipur",
+      image: "/indian images person/usman-yousaf-yIOViGQmjJ4-unsplash 1.png",
+      text: "Great community quality. No spam — just preparation-focused conversations, peer accountability, and practical study planning.",
+      rating: 5,
+    },
+    {
+      name: "Arjun Nair",
+      exam: "UPSC",
+      city: "Kochi",
+      image: "/indian images person/pexels-wanderinglenses-19958868 1.png",
+      text: "Curated resources inside the app saved me weeks of searching. Everything feels built for serious exam prep.",
       rating: 4,
+    },
+    {
+      name: "Vikram Patel",
+      exam: "Railway Exams",
+      city: "Surat",
+      image: "/indian images person/pexels-d67-hunter-2154822929-36535613 1.png",
+      text: "From doubt solving to mentor sessions, this is the most structured aspirant community I have used.",
+      rating: 5,
     },
   ];
 
@@ -171,46 +194,106 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
   }, []);
 
   return (
+    <>
     <section
-      className={`w-full bg-[#FFFFFF] px-4 pb-24 pt-12 sm:px-6 md:pt-20 lg:px-8 ${className}`}
+      className={`relative w-full overflow-hidden bg-white px-4 pb-10 pt-12 sm:px-6 md:pb-12 md:pt-20 lg:px-8 ${className}`}
     >
-      <div className="mx-auto w-full max-w-[1240px]">
-        {/* =========================================
-            HEADER Section (Arrow Buttons Removed)
-        ========================================= */}
-        <div className="flex flex-col mb-8 text-center sm:text-left">
-          <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-ink md:text-4xl">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-72"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 70% at 50% 0%, rgba(79,70,229,0.08) 0%, transparent 70%)",
+        }}
+      />
+
+      <div className="relative mx-auto w-full max-w-[1240px]">
+        <div className="mb-10 flex flex-col items-center text-center sm:mb-12 sm:items-start sm:text-left">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand/15 bg-brand-soft/80 px-3.5 py-1.5">
+            <div className="flex items-center gap-0.5" aria-hidden>
+              {Array.from({ length: 5 }).map((_, i) => (
+                <PurpleStar key={i} />
+              ))}
+            </div>
+            <span className="font-body text-xs font-semibold text-brand sm:text-sm">
+              4.8/5 from 50k+ aspirants
+            </span>
+          </div>
+          <h2 className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-ink md:text-4xl lg:text-[2.75rem]">
             Community Validated Success
           </h2>
-          <p className="mt-4 max-w-[760px] font-body text-base font-normal leading-relaxed text-ink-muted md:text-lg">
-            Join 50,000+ Serious Aspirants Who Have Transitioned From Fragmented
-            Study Groups To A Structured, High-Intent Preparation Journey.
+          <p className="mt-3 max-w-[680px] font-body text-base font-normal leading-relaxed text-ink-muted md:mt-4 md:text-lg">
+            Real reviews from serious aspirants across India who moved from
+            scattered study groups to focused, high-intent preparation.
           </p>
         </div>
 
-        {/* =========================================
-            CAROUSEL GRID (Continuous Auto Scroll marquee)
-        ========================================= */}
-        <div className="w-full overflow-hidden pt-2 pb-4">
-          <div className="flex w-max gap-6 animate-marquee-testimonials">
+        <div className="relative w-full overflow-hidden pb-2 pt-2">
+          <div
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16"
+            style={{
+              background: "linear-gradient(90deg, #fff 0%, transparent 100%)",
+            }}
+          />
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16"
+            style={{
+              background: "linear-gradient(270deg, #fff 0%, transparent 100%)",
+            }}
+          />
+
+          <div className="flex w-max gap-5 animate-marquee-testimonials sm:gap-6">
             {extendedTestimonials.map((item, index) => (
               <article
                 key={`testimonial-${index}`}
-                className="flex h-[250px] w-[280px] shrink-0 flex-col justify-between border border-box-border bg-white p-6 transition-shadow duration-300 hover:shadow-md sm:w-[320px] md:h-[340px] md:w-[380px] md:p-8 md:rounded-2xl rounded-2xl"
+                className="group flex h-auto w-[300px] shrink-0 flex-col rounded-[1.5rem] border border-box-border bg-white p-5 shadow-[0_10px_30px_rgba(79,70,229,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/25 hover:shadow-[0_18px_40px_rgba(79,70,229,0.12)] sm:w-[340px] sm:p-6 md:w-[360px]"
               >
-                <div className="flex flex-col items-end">
-                  <p className="font-display text-lg font-semibold text-ink">{item.name}</p>
-                  <div className="mt-2 flex gap-1">
-                    {Array.from({ length: item.rating }).map((_, i) => (
-                      <span key={i} className="text-brand">
-                        ★
-                      </span>
-                    ))}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-brand/20 ring-offset-2">
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        fill
+                        sizes="48px"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                    <div className="min-w-0 text-left">
+                      <p className="truncate font-display text-base font-bold tracking-tight text-ink">
+                        {item.name}
+                      </p>
+                      <p className="mt-0.5 truncate font-body text-xs font-medium text-ink-muted">
+                        {item.exam} · {item.city}
+                      </p>
+                    </div>
                   </div>
+                  <span
+                    className="font-display text-3xl leading-none text-brand/25"
+                    aria-hidden
+                  >
+                    ”
+                  </span>
                 </div>
-                <p className="mt-4 font-body text-sm leading-[1.6] text-ink-muted line-clamp-4 md:mt-6 md:text-base md:line-clamp-6">
+
+                <div className="mt-4 flex items-center gap-1">
+                  {Array.from({ length: item.rating }).map((_, i) => (
+                    <PurpleStar key={i} />
+                  ))}
+                </div>
+
+                <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-ink/80 line-clamp-5 md:text-[0.95rem]">
                   {item.text}
                 </p>
+
+                <div className="mt-5 flex items-center justify-between border-t border-box-border/80 pt-4">
+                  <span className="rounded-full bg-brand-soft px-2.5 py-1 font-body text-[11px] font-semibold uppercase tracking-wide text-brand">
+                    Verified review
+                  </span>
+                  <span className="font-body text-xs font-medium text-ink-muted">
+                    {item.rating}.0 / 5
+                  </span>
+                </div>
               </article>
             ))}
           </div>
@@ -220,35 +303,40 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
         ========================================= */}
         <div
           ref={proofSectionRef}
-          className="relative mx-auto mt-20 w-full max-w-[1040px] overflow-hidden rounded-[2rem] px-4 py-12 sm:mt-24 sm:px-8 sm:py-16"
+          className="relative mx-auto mt-10 w-full max-w-[1040px] overflow-hidden rounded-[2rem] px-4 py-8 sm:mt-12 sm:px-8 sm:py-12"
         >
           {/* Soft brand wash */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10"
+            className="pointer-events-none absolute inset-0 -z-10 rounded-[2rem]"
             style={{
               background:
-                "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(134,122,255,0.18) 0%, rgba(244,240,255,0.65) 40%, transparent 75%)",
+                "radial-gradient(ellipse 85% 70% at 50% 0%, rgba(79,70,229,0.16) 0%, rgba(238,242,255,0.7) 45%, transparent 78%)",
             }}
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -left-16 top-24 -z-10 h-56 w-56 rounded-full blur-3xl"
-            style={{ background: "rgba(167,139,250,0.2)" }}
+            className={`love-float-orb pointer-events-none absolute left-[12%] top-16 -z-10 h-40 w-40 rounded-full blur-3xl ${
+              showExecutionPhone ? "is-on" : ""
+            }`}
+            style={{ background: "rgba(79,70,229,0.18)" }}
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -right-10 bottom-32 -z-10 h-64 w-64 rounded-full blur-3xl"
-            style={{ background: "rgba(134,122,255,0.14)" }}
+            className={`love-float-orb love-float-orb-b pointer-events-none absolute right-[10%] top-28 -z-10 h-48 w-48 rounded-full blur-3xl ${
+              showExecutionPhone ? "is-on" : ""
+            }`}
+            style={{ background: "rgba(129,140,248,0.22)" }}
           />
 
           <div className="flex flex-col items-center text-center">
             <p
-              className={`font-display text-[clamp(1.75rem,4vw,2.5rem)] font-semibold leading-none tracking-tight text-ink ${
+              className={`font-display text-[clamp(1.85rem,4.2vw,2.75rem)] font-bold leading-none tracking-tight ${
                 showExecutionPhone ? "love-reveal love-reveal-1" : "love-hidden"
               }`}
             >
-              Aspirant Love
+              <span style={{ color: "#4f46e5" }}>Aspirant</span>{" "}
+              <span className="text-ink">Love</span>
             </p>
             <p
               className={`mt-3 max-w-xl font-body text-sm leading-relaxed text-ink-muted sm:text-base ${
@@ -261,17 +349,25 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
 
             {/* Dual metric panels */}
             <div
-              className={`mt-10 grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 ${
-                showExecutionPhone ? "love-reveal love-reveal-3" : "love-hidden"
+              className={`mt-8 grid w-full max-w-3xl grid-cols-1 gap-4 sm:mt-9 sm:grid-cols-2 sm:gap-5 ${
+                showExecutionPhone ? "" : "love-hidden"
               }`}
             >
-              <div className="relative overflow-hidden rounded-3xl border border-brand/15 bg-white/80 px-6 py-8 shadow-[0_18px_50px_rgba(60,50,160,0.08)] backdrop-blur-sm">
+              <div
+                className={`love-metric-card relative overflow-hidden rounded-3xl border border-brand/20 bg-white/90 px-6 py-8 shadow-[0_18px_50px_rgba(79,70,229,0.1)] backdrop-blur-sm ${
+                  showExecutionPhone ? "love-slide-left" : ""
+                }`}
+              >
                 <div
                   aria-hidden
                   className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-brand/10"
                 />
+                <div
+                  aria-hidden
+                  className="love-shimmer pointer-events-none absolute inset-0"
+                />
                 <p
-                  className={`font-display text-[clamp(2.75rem,8vw,4.25rem)] font-bold leading-none tracking-[-0.03em] text-brand ${
+                  className={`font-display text-[clamp(2.75rem,8vw,4.25rem)] font-bold leading-none tracking-[-0.03em] text-[#4f46e5] ${
                     showExecutionPhone ? "love-counter-pop" : ""
                   }`}
                 >
@@ -285,16 +381,24 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                 </p>
               </div>
 
-              <div className="relative overflow-hidden rounded-3xl border border-brand/15 bg-white/80 px-6 py-8 shadow-[0_18px_50px_rgba(60,50,160,0.08)] backdrop-blur-sm">
+              <div
+                className={`love-metric-card relative overflow-hidden rounded-3xl border border-brand/20 bg-white/90 px-6 py-8 shadow-[0_18px_50px_rgba(79,70,229,0.1)] backdrop-blur-sm ${
+                  showExecutionPhone ? "love-slide-right" : ""
+                }`}
+              >
                 <div
                   aria-hidden
                   className="pointer-events-none absolute -left-8 -bottom-8 h-28 w-28 rounded-full bg-brand/10"
                 />
+                <div
+                  aria-hidden
+                  className="love-shimmer pointer-events-none absolute inset-0"
+                />
                 <p
-                  className={`font-display text-[clamp(2.75rem,8vw,4.25rem)] font-bold leading-none tracking-[-0.03em] text-brand ${
+                  className={`font-display text-[clamp(2.75rem,8vw,4.25rem)] font-bold leading-none tracking-[-0.03em] text-[#4f46e5] ${
                     showExecutionPhone ? "love-counter-pop" : ""
                   }`}
-                  style={{ animationDelay: "120ms" }}
+                  style={{ animationDelay: "140ms" }}
                 >
                   {pinCodeCount.toLocaleString("en-IN")}+
                 </p>
@@ -309,7 +413,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
 
             {/* Community avatars + rating */}
             <div
-              className={`mt-8 flex w-full max-w-3xl flex-col items-center justify-between gap-5 rounded-3xl border border-box-border bg-white/70 px-5 py-5 backdrop-blur-sm sm:flex-row sm:px-7 ${
+              className={`mt-7 flex w-full max-w-3xl flex-col items-center justify-between gap-5 rounded-3xl border border-brand/15 bg-white/80 px-5 py-5 shadow-[0_12px_36px_rgba(79,70,229,0.06)] backdrop-blur-sm sm:mt-8 sm:flex-row sm:px-7 ${
                 showExecutionPhone ? "love-reveal love-reveal-4" : "love-hidden"
               }`}
             >
@@ -324,25 +428,25 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                   ].map((src, i) => (
                     <div
                       key={src}
-                      className={`relative h-11 w-11 overflow-hidden rounded-full border-2 border-white bg-brand-soft shadow-sm ${
+                      className={`relative h-11 w-11 overflow-hidden rounded-full border-2 border-white bg-brand-soft shadow-sm ring-1 ring-brand/10 ${
                         showExecutionPhone ? "love-avatar-pop" : "opacity-0"
                       }`}
-                      style={{ animationDelay: `${500 + i * 90}ms`, zIndex: 5 - i }}
+                      style={{ animationDelay: `${480 + i * 90}ms`, zIndex: 5 - i }}
                     >
                       <Image
                         src={src}
                         alt=""
                         fill
                         sizes="44px"
-                        className="object-cover"
+                        className="object-cover object-top"
                       />
                     </div>
                   ))}
                   <div
-                    className={`relative z-0 flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-brand font-display text-xs font-bold text-white shadow-sm ${
+                    className={`relative z-0 flex h-11 w-11 items-center justify-center rounded-full border-2 border-white bg-[#4f46e5] font-display text-xs font-bold text-white shadow-sm ${
                       showExecutionPhone ? "love-avatar-pop" : "opacity-0"
                     }`}
-                    style={{ animationDelay: "950ms" }}
+                    style={{ animationDelay: "930ms" }}
                   >
                     +50k
                   </div>
@@ -361,13 +465,15 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                       <span
                         key={i}
                         className={showExecutionPhone ? "love-star-pop" : "opacity-0"}
-                        style={{ animationDelay: `${620 + i * 100}ms` }}
+                        style={{ animationDelay: `${600 + i * 100}ms` }}
                       >
                         <PurpleStar />
                       </span>
                     ))}
                   </div>
-                  <span className="font-display text-lg font-bold text-ink">4.8/5</span>
+                  <span className="font-display text-lg font-bold text-[#4f46e5]">
+                    4.8/5
+                  </span>
                 </div>
                 <p className="font-body text-sm font-medium text-ink-muted">
                   App Store &amp; Play Store
@@ -376,7 +482,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
             </div>
 
             {/* Dense proof chips */}
-            <div className="mt-7 grid w-full max-w-3xl grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+            <div className="mt-6 grid w-full max-w-3xl grid-cols-2 gap-2.5 sm:mt-7 sm:grid-cols-3 sm:gap-3">
               {[
                 "Free Mentorship",
                 "Doubt Solving",
@@ -387,55 +493,19 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
               ].map((label, i) => (
                 <span
                   key={label}
-                  className={`inline-flex items-center justify-center rounded-2xl border border-brand/15 bg-white/80 px-3 py-3 text-center font-body text-xs font-semibold tracking-tight text-brand shadow-[0_8px_24px_rgba(60,50,160,0.05)] sm:px-4 sm:text-sm ${
+                  className={`love-chip inline-flex items-center justify-center rounded-2xl border border-brand/15 bg-white/90 px-3 py-3 text-center font-body text-xs font-semibold tracking-tight text-[#4f46e5] shadow-[0_8px_24px_rgba(79,70,229,0.05)] sm:px-4 sm:text-sm ${
                     showExecutionPhone ? "love-pill-in" : "love-hidden"
                   }`}
-                  style={{ animationDelay: `${780 + i * 90}ms` }}
+                  style={{ animationDelay: `${760 + i * 90}ms` }}
                 >
                   {label}
                 </span>
               ))}
             </div>
           </div>
-
-          {/* Unified Responsive CTA Block */}
-          <div className="mt-14 w-full text-center sm:mt-16">
-            <h2 className="font-display text-2xl font-bold tracking-tight leading-tight text-ink sm:text-4xl">
-              Transform Your Prep Journey
-            </h2>
-            <p className="mx-auto mt-3 max-w-[560px] font-body text-sm font-normal leading-relaxed text-ink-muted sm:mt-4 sm:text-lg">
-              Join Thousands Of Serious Aspirants Who Use Aspirant Adda To Solve
-              Doubts, Track Progress, And Move Closer To Selection Every Single
-              Day.
-            </p>
-
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-              <Button
-                variant="primary"
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="!px-7 !py-3.5 min-w-[200px] text-base font-bold shadow-[0_4px_14px_rgba(134,122,255,0.25)] hover:scale-105 transition-transform"
-              >
-                <PlaystoreIcon className="h-5 w-5" />
-                Play Store
-              </Button>
-              <Button
-                variant="outline"
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="!px-7 !py-3.5 min-w-[200px] text-base font-bold hover:scale-105 transition-transform"
-              >
-                <AppleIcon className="h-5 w-5" />
-                App Store
-              </Button>
-            </div>
-          </div>
         </div>
       </div>
-      
-      {/* Global Testimonial Animation Styles */}
+
       <style
         dangerouslySetInnerHTML={{
           __html: `
@@ -460,55 +530,111 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
         }
 
         @keyframes loveReveal {
-          from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+          from { opacity: 0; transform: translateY(22px); filter: blur(6px); }
           to { opacity: 1; transform: translateY(0); filter: blur(0); }
         }
 
         .love-reveal {
-          animation: loveReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: loveReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         .love-reveal-1 { animation-delay: 40ms; }
-        .love-reveal-2 { animation-delay: 140ms; }
-        .love-reveal-3 { animation-delay: 220ms; }
-        .love-reveal-4 { animation-delay: 320ms; }
+        .love-reveal-2 { animation-delay: 120ms; }
+        .love-reveal-4 { animation-delay: 280ms; }
 
-        @keyframes loveCounterPop {
-          0% { opacity: 0; transform: scale(0.72); filter: blur(6px); }
-          60% { opacity: 1; transform: scale(1.05); filter: blur(0); }
-          100% { opacity: 1; transform: scale(1); }
+        @keyframes loveSlideLeft {
+          from { opacity: 0; transform: translateX(-36px) scale(0.96); }
+          to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes loveSlideRight {
+          from { opacity: 0; transform: translateX(36px) scale(0.96); }
+          to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        .love-slide-left {
+          animation: loveSlideLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+        }
+        .love-slide-right {
+          animation: loveSlideRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
         }
 
+        .love-metric-card {
+          transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .love-metric-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 22px 48px rgba(79, 70, 229, 0.16);
+        }
+
+        @keyframes loveShimmer {
+          0% { transform: translateX(-120%); }
+          100% { transform: translateX(120%); }
+        }
+        .love-shimmer {
+          background: linear-gradient(
+            105deg,
+            transparent 40%,
+            rgba(255,255,255,0.45) 50%,
+            transparent 60%
+          );
+          animation: loveShimmer 2.8s ease-in-out 1.2s infinite;
+        }
+
+        @keyframes loveCounterPop {
+          0% { opacity: 0; transform: scale(0.7); filter: blur(6px); }
+          55% { opacity: 1; transform: scale(1.08); filter: blur(0); }
+          100% { opacity: 1; transform: scale(1); }
+        }
         .love-counter-pop {
-          animation: loveCounterPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: loveCounterPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         @keyframes loveStarPop {
           0% { opacity: 0; transform: scale(0.2) rotate(-28deg); }
-          70% { opacity: 1; transform: scale(1.25) rotate(6deg); }
+          70% { opacity: 1; transform: scale(1.28) rotate(8deg); }
           100% { opacity: 1; transform: scale(1) rotate(0deg); }
         }
-
         .love-star-pop {
           display: inline-flex;
-          animation: loveStarPop 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+          animation: loveStarPop 0.55s cubic-bezier(0.34, 1.45, 0.64, 1) both;
         }
 
         @keyframes loveAvatarPop {
-          0% { opacity: 0; transform: scale(0.5) translateY(10px); }
+          0% { opacity: 0; transform: scale(0.45) translateY(12px); }
           100% { opacity: 1; transform: scale(1) translateY(0); }
         }
-
         .love-avatar-pop {
-          animation: loveAvatarPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+          animation: loveAvatarPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         @keyframes lovePillIn {
-          0% { opacity: 0; transform: translateY(14px) scale(0.9); }
+          0% { opacity: 0; transform: translateY(16px) scale(0.88); }
           100% { opacity: 1; transform: translateY(0) scale(1); }
         }
-
         .love-pill-in {
           animation: lovePillIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .love-chip {
+          transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .love-chip:hover {
+          transform: translateY(-2px);
+          background-color: #eef2ff;
+          box-shadow: 0 12px 28px rgba(79, 70, 229, 0.12);
+        }
+
+        .love-float-orb {
+          opacity: 0;
+        }
+        .love-float-orb.is-on {
+          opacity: 1;
+          animation: loveOrbFloat 6s ease-in-out infinite;
+        }
+        .love-float-orb-b.is-on {
+          animation-delay: 1.2s;
+          animation-duration: 7.5s;
+        }
+        @keyframes loveOrbFloat {
+          0%, 100% { transform: translateY(0) scale(1); }
+          50% { transform: translateY(-18px) scale(1.08); }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -516,7 +642,11 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
           .love-counter-pop,
           .love-star-pop,
           .love-avatar-pop,
-          .love-pill-in {
+          .love-pill-in,
+          .love-slide-left,
+          .love-slide-right,
+          .love-shimmer,
+          .love-float-orb.is-on {
             animation: none !important;
             opacity: 1 !important;
             transform: none !important;
@@ -527,5 +657,85 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
         }}
       />
     </section>
+
+      {/* Transform Your Prep Journey — separate themed CTA */}
+      <section
+        className="relative w-full overflow-hidden pt-6 pb-0 md:pt-8 lg:pt-10"
+        style={{
+          background:
+            "linear-gradient(135deg, #312e81 0%, #3730a3 35%, #4338ca 65%, #1e1b4b 100%)",
+        }}
+      >
+        {/* Monument silhouette background — full image, no crop */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] w-full"
+        >
+          <Image
+            src="/transform-images/bg1.png"
+            alt=""
+            width={1919}
+            height={478}
+            sizes="100vw"
+            className="h-auto w-full object-contain object-bottom"
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto grid w-full max-w-[1240px] grid-cols-1 items-end gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
+          {/* Left — product visual (flush to section bottom) */}
+          <div className="relative mx-auto flex w-full max-w-[400px] items-end justify-center lg:mx-0 lg:max-w-[460px]">
+            <Image
+              src="/transform-images/transform-cta.png"
+              alt="Aspirant Adda app on phone"
+              width={920}
+              height={1150}
+              sizes="(max-width: 1024px) 400px, 460px"
+              className="h-auto w-full object-contain object-bottom"
+            />
+          </div>
+
+          {/* Right — copy + store buttons */}
+          <div className="flex flex-col items-center pb-6 text-center sm:pb-8 lg:items-start lg:pb-10 lg:pl-4 lg:text-left">
+            <p className="mb-2 font-body text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
+              Start today
+            </p>
+            <h2
+              className="font-display text-2xl font-bold leading-tight tracking-tight !text-white sm:text-3xl lg:text-4xl"
+              style={{ color: "#ffffff" }}
+            >
+              Transform Your Prep Journey
+            </h2>
+            <p className="mt-3 max-w-[520px] font-body text-sm font-normal leading-relaxed text-white/85 sm:mt-4 sm:text-base lg:text-lg">
+              Join thousands of serious aspirants who use Aspirant Adda to solve
+              doubts, track progress, and move closer to selection every single
+              day.
+            </p>
+
+            <div className="mt-8 flex w-full flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <Button
+                variant="primary"
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="!min-w-[180px] !bg-white !px-7 !py-3.5 !text-[#4f46e5] text-base font-bold shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-transform hover:!bg-white/95 hover:scale-105"
+              >
+                <PlaystoreIcon className="h-5 w-5" />
+                Play Store
+              </Button>
+              <Button
+                variant="outline"
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="!min-w-[180px] !border-white !bg-transparent !px-7 !py-3.5 !text-white text-base font-bold transition-transform hover:!border-white hover:!bg-white/10 hover:!text-white hover:scale-105"
+              >
+                <AppleIcon className="h-5 w-5" />
+                App Store
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 };

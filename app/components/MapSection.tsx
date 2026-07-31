@@ -57,7 +57,7 @@ export default function MapSection() {
               className="absolute inset-0 pointer-events-none z-10"
               style={{
                 background:
-                  "radial-gradient(ellipse at 50% 55%, rgba(124,58,237,0.1) 0%, transparent 65%)",
+                  "radial-gradient(ellipse at 50% 55%, rgba(79,70,229,0.1) 0%, transparent 65%)",
               }}
             />
 
@@ -71,7 +71,7 @@ export default function MapSection() {
                 top: "40%",
                 transform: "translateY(-50%)",
                 width: "110%",          /* wider than the column */
-                filter: "drop-shadow(0 24px 60px rgba(91,33,182,0.45))",
+                filter: "drop-shadow(0 24px 60px rgba(55,48,163,0.45))",
               }}
             >
               <img
@@ -103,7 +103,7 @@ export default function MapSection() {
                 width: 300,
                 height: 300,
                 background:
-                  "radial-gradient(circle, rgba(196,181,253,0.15) 0%, transparent 70%)",
+                  "radial-gradient(circle, rgba(165,180,252,0.15) 0%, transparent 70%)",
     fontWeight: 400,
     fontFamily: "var(--font-poppins)",
     letterSpacing: "0%",

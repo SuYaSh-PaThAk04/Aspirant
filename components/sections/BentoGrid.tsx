@@ -12,7 +12,7 @@ import { QuizAnimation } from "@/components/animations/QuizAnimation";
 
 export default function BentoGrid() {
   return (
-    <div className="mx-auto w-full max-w-[1264px] px-4 py-16">
+    <div className="mx-auto w-full max-w-[1264px] px-4 pb-4 pt-16 md:pb-6">
       {/* Master Grid Container */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 auto-rows-auto">
         {/* Card 1: High Value Curated Feed */}

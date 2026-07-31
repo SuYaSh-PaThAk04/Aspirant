@@ -15,12 +15,12 @@ export function BentoAnimation() {
           __html: `
         :root {
             --brand-color: #8b5cf6; 
-            --flow-color: #a78bfa;
+            --flow-color: #818cf8;
             --pipe-bg: #f3f4f6;
             --flow-speed: 4s;
             /* Colors based on your brand palette */
-            --book-1: #c4b5fd; /* Bottom - Lightest */
-            --book-2: #a78bfa;
+            --book-1: #a5b4fc; /* Bottom - Lightest */
+            --book-2: #818cf8;
             --book-3: #8b5cf6;
             --book-4: #7c3aed; /* Top - Darkest/Strongest */
             --loop-duration: 6s;
@@ -83,22 +83,22 @@ export function BentoAnimation() {
         <defs>
           {/* Book 1 (Bottom) Gradient: Rich 3D spine effect */}
           <linearGradient id="book-1-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#c4b5fd" />
+            <stop offset="0%" stopColor="#a5b4fc" />
             <stop offset="25%" stopColor="#ddd6fe" />
-            <stop offset="70%" stopColor="#a78bfa" />
+            <stop offset="70%" stopColor="#818cf8" />
             <stop offset="100%" stopColor="#8b5cf6" />
           </linearGradient>
           {/* Book 3 Gradient: Vintage spine 3D effect */}
           <linearGradient id="book-3-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#a78bfa" />
-            <stop offset="25%" stopColor="#c4b5fd" />
+            <stop offset="0%" stopColor="#818cf8" />
+            <stop offset="25%" stopColor="#a5b4fc" />
             <stop offset="70%" stopColor="#8b5cf6" />
             <stop offset="100%" stopColor="#7c3aed" />
           </linearGradient>
           {/* Book 4 (Top) Gradient: Notebook 3D cover effect */}
           <linearGradient id="book-4-grad" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor="#8b5cf6" />
-            <stop offset="25%" stopColor="#a78bfa" />
+            <stop offset="25%" stopColor="#818cf8" />
             <stop offset="70%" stopColor="#7c3aed" />
             <stop offset="100%" stopColor="#6d28d9" />
           </linearGradient>
@@ -127,7 +127,7 @@ export function BentoAnimation() {
           <g className="star-pulse-inner">
             <path
               d="M65 50 l2.5 5 h5.5 l-4.5 4 l1.5 5.5 l-5-4 l-5 4 l1.5-5.5 l-4.5-4 h5.5 z"
-              fill="#a78bfa"
+              fill="#818cf8"
             />
           </g>
         </g>
@@ -135,7 +135,7 @@ export function BentoAnimation() {
           <g className="star-pulse-inner">
             <path
               d="M135 50 l2.5 5 h5.5 l-4.5 4 l1.5 5.5 l-5-4 l-5 4 l1.5-5.5 l-4.5-4 h5.5 z"
-              fill="#a78bfa"
+              fill="#818cf8"
             />
           </g>
         </g>

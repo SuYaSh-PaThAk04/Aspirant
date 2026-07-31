@@ -28,15 +28,15 @@ export default function EducatorsBanner() {
           className="relative rounded-3xl overflow-hidden p-10 text-center"
           style={{
             background: 'linear-gradient(135deg, #2d1b69 0%, #4c1d95 50%, #2d1b69 100%)',
-            border: '1px solid rgba(196,181,253,0.25)',
-            boxShadow: '0 0 60px rgba(124,58,237,0.3)',
+            border: '1px solid rgba(165,180,252,0.25)',
+            boxShadow: '0 0 60px rgba(79,70,229,0.3)',
           }}
         >
           {/* Background pattern */}
           <div
             className="absolute inset-0 opacity-10"
             style={{
-              backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(196,181,253,0.4) 0%, transparent 50%), radial-gradient(circle at 80% 50%, rgba(124,58,237,0.4) 0%, transparent 50%)',
+              backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(165,180,252,0.4) 0%, transparent 50%), radial-gradient(circle at 80% 50%, rgba(79,70,229,0.4) 0%, transparent 50%)',
             }}
           />
 
@@ -72,7 +72,7 @@ export default function EducatorsBanner() {
             {/* +more indicator */}
             <div
               className="w-12 h-12 rounded-full flex items-center justify-center text-xs font-bold"
-              style={{ background: 'rgba(255,255,255,0.1)', border: '2px dashed rgba(196,181,253,0.4)', color: 'var(--purple-glow)' }}
+              style={{ background: 'rgba(255,255,255,0.1)', border: '2px dashed rgba(165,180,252,0.4)', color: 'var(--purple-glow)' }}
             >
               +25
             </div>
@@ -85,7 +85,7 @@ export default function EducatorsBanner() {
             <h2 className="font-display font-bold text-2xl md:text-3xl text-white mb-3">
               <span className="gradient-text-gold">30+</span> Educators Have Joined
             </h2>
-            <p className="text-sm mb-8 max-w-md mx-auto" style={{ color: 'rgba(196,181,253,0.8)' }}>
+            <p className="text-sm mb-8 max-w-md mx-auto" style={{ color: 'rgba(165,180,252,0.8)' }}>
               Expert educators from top coaching institutes and IAS academies are already on the platform, sharing knowledge and guiding aspirants.
             </p>
             <button className="btn-primary px-8 py-3">

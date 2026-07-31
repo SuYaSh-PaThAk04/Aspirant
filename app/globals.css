@@ -9,14 +9,14 @@
   --font-sans: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-display: var(--font-heading), "Poppins", system-ui, sans-serif;
 
-  --color-brand: #867aff;
-  --color-brand-hover: #6a52e0;
-  --color-brand-deep: #3c32a0;
-  --color-brand-dark: #160835;
-  --color-brand-mid: #2d1b69;
-  --color-brand-light: #a78bfa;
-  --color-brand-glow: #c4b5fd;
-  --color-brand-soft: #f4f0ff;
+  --color-brand: #4f46e5;
+  --color-brand-hover: #4338ca;
+  --color-brand-deep: #3730a3;
+  --color-brand-dark: #1e1b4b;
+  --color-brand-mid: #312e81;
+  --color-brand-light: #818cf8;
+  --color-brand-glow: #a5b4fc;
+  --color-brand-soft: #eef2ff;
 
   --color-ink: #111118;
   --color-ink-muted: #8a8a94;
@@ -32,23 +32,23 @@
 }
 
 :root {
-  /* Brand */
-  --brand: #867aff;
-  --brand-hover: #6a52e0;
-  --brand-deep: #3c32a0;
-  --brand-dark: #160835;
-  --brand-mid: #2d1b69;
-  --brand-light: #a78bfa;
-  --brand-glow: #c4b5fd;
-  --brand-soft: #f4f0ff;
+  /* Brand — Light Accent V2/9 */
+  --brand: #4f46e5;
+  --brand-hover: #4338ca;
+  --brand-deep: #3730a3;
+  --brand-dark: #1e1b4b;
+  --brand-mid: #312e81;
+  --brand-light: #818cf8;
+  --brand-glow: #a5b4fc;
+  --brand-soft: #eef2ff;
 
   /* Legacy aliases (keep older sections working) */
   --purple-deep: #0d0520;
-  --purple-dark: #160835;
-  --purple-mid: #2d1b69;
-  --purple-accent: #867aff;
-  --purple-light: #a78bfa;
-  --purple-glow: #c4b5fd;
+  --purple-dark: #1e1b4b;
+  --purple-mid: #312e81;
+  --purple-accent: #4f46e5;
+  --purple-light: #818cf8;
+  --purple-glow: #a5b4fc;
 
   /* Text */
   --ink: #111118;
@@ -164,6 +164,30 @@ h6 {
   animation: float 7s ease-in-out infinite;
 }
 
+/* Hero language / study floaters — soft bob + gentle tilt */
+@keyframes hero-float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--hero-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(
+        var(--hero-x, 0px),
+        var(--hero-y, -16px),
+        0
+      )
+      rotate(calc(var(--hero-rot, 0deg) + var(--hero-swing, 4deg)));
+  }
+}
+
+.hero-floater {
+  will-change: transform;
+  transform-origin: center center;
+  opacity: 0.92;
+  animation: hero-float-soft var(--hero-dur, 6.5s) ease-in-out infinite;
+  animation-delay: var(--hero-delay, 0s);
+}
+
 .section-reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -178,7 +202,8 @@ h6 {
 @media (prefers-reduced-motion: reduce) {
   .animate-glow-pulse,
   .animate-float,
-  .animate-float-slow {
+  .animate-float-slow,
+  .hero-floater {
     animation: none;
   }
 

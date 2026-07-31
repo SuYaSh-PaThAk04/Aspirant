@@ -16,7 +16,7 @@ export function CenterBox({ revealed }: CenterBoxProps) {
             top: 450px;
             transform: translate(-50%, -50%) scale(0.8);
             background: white; 
-            border: 2px solid var(--brand-color, #8236fd); 
+            border: 2px solid var(--brand-color, #4f46e5); 
             border-radius: 16px; 
             padding: 16px 32px;
             min-width: fit-content;
@@ -37,7 +37,7 @@ export function CenterBox({ revealed }: CenterBoxProps) {
         }
 
         .center-box span {
-            color: var(--brand-color, #8236fd); 
+            color: var(--brand-color, #4f46e5); 
             font-size: 2rem;
             font-weight: 600;
             line-height: 1.1;

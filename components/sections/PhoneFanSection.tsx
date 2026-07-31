@@ -3,14 +3,15 @@
 /**
  * PhoneFanSection
  * Fan of five app screens: center appears first, others fan out from behind,
- * then screens rotate in serial order 1 → 2 → 3 → 4 → 5 every 2.5s.
+ * then screens rotate in serial order 1 → 2 → 3 → 4 → 5 with swipe transitions.
  */
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
-const ROTATE_MS = 2500;
+const ROTATE_MS = 2800;
 const FAN_HOLD_MS = 450;
-const FAN_DURATION_MS = 1100;
+const FAN_DURATION_MS = 1200;
+const SWIPE_MS = 950;
 const CENTER_SLOT = 2;
 
 const screenContent = [
@@ -115,9 +116,14 @@ export default function PhoneFanSection({ className = "" }: PhoneFanSectionProps
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [phase, setPhase] = useState<Phase>("idle");
+  const [swipeKey, setSwipeKey] = useState(0);
   const count = screenContent.length;
   const fanned = phase === "fanning" || phase === "rotating";
   const rotating = phase === "rotating";
+  const motionMs = rotating ? SWIPE_MS : FAN_DURATION_MS;
+  const ease = rotating
+    ? "cubic-bezier(0.33, 1, 0.68, 1)"
+    : "cubic-bezier(0.22, 1, 0.36, 1)";
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -141,17 +147,14 @@ export default function PhoneFanSection({ className = "" }: PhoneFanSectionProps
         return;
       }
 
-      // 1) Center screen only (others stacked behind)
       setPhase("center");
 
-      // 2) Fan the rest open from behind the center
       fanTimer = window.setTimeout(() => {
         setPhase("fanning");
 
-        // 3) After fan settles, start serial rotation 1→2→3→4→5
         rotateReadyTimer = window.setTimeout(() => {
           setPhase("rotating");
-        }, FAN_DURATION_MS);
+        }, FAN_DURATION_MS + 80);
       }, FAN_HOLD_MS);
     };
 
@@ -178,6 +181,7 @@ export default function PhoneFanSection({ className = "" }: PhoneFanSectionProps
 
     const timer = window.setInterval(() => {
       setActive((prev) => (prev + 1) % count);
+      setSwipeKey((k) => k + 1);
     }, ROTATE_MS);
 
     return () => window.clearInterval(timer);
@@ -188,20 +192,20 @@ export default function PhoneFanSection({ className = "" }: PhoneFanSectionProps
   return (
     <section
       ref={sectionRef}
-      className={`phone-fan-section relative w-full overflow-hidden bg-white py-16 font-body section-reveal md:py-20 lg:py-24 ${className}`}
+      className={`phone-fan-section relative w-full overflow-hidden bg-white pb-14 pt-4 font-body section-reveal md:pb-16 md:pt-6 lg:pb-20 ${className}`}
     >
       <div className="mx-auto flex w-full max-w-[1100px] flex-col items-center px-4 text-center">
         <h2 className="font-display text-[clamp(1.85rem,4.5vw,3.25rem)] font-bold leading-[1.15] tracking-tight text-ink">
           <span className="text-brand">Aspirant</span>{" "}
           <span className="text-ink">Adda</span>
         </h2>
-        <p className="mt-3 max-w-xl font-display text-[clamp(1.15rem,2.6vw,1.75rem)] font-semibold tracking-tight">
+        <p className="mt-2 max-w-xl font-display text-[clamp(1.15rem,2.6vw,1.75rem)] font-semibold tracking-tight md:mt-3">
           <span className="text-brand">Clarify.</span>{" "}
           <span className="text-ink">Connect.</span>{" "}
           <span className="text-brand">Succeed.</span>
         </p>
 
-        <div className="phone-fan relative mt-10 w-full max-w-[1320px] md:mt-14">
+        <div className="phone-fan relative mt-8 w-full max-w-[1320px] md:mt-10">
           {/* Desktop / tablet fan */}
           <div className="relative mx-auto hidden h-[420px] w-full sm:block md:h-[520px] lg:h-[580px]">
             {screenContent.map((screen, i) => {
@@ -217,20 +221,24 @@ export default function PhoneFanSection({ className = "" }: PhoneFanSectionProps
                     z: isCenter ? 5 : 1,
                     scale: isCenter ? 1.02 : 0.94,
                   };
-              const distance = Math.abs(slot - CENTER_SLOT);
-              const delayMs = fanned ? distance * 90 : 0;
+              // Stagger only on initial fan-open; rotation uses a unified swipe
+              const delayMs =
+                phase === "fanning" ? Math.abs(slot - CENTER_SLOT) * 70 : 0;
 
               return (
                 <div
                   key={screen.alt}
-                  className="phone-fan-item absolute left-1/2 top-0 origin-bottom"
+                  className={`phone-fan-item absolute left-1/2 top-0 origin-bottom ${
+                    rotating ? "phone-swipe-move" : ""
+                  }`}
                   style={{
                     width: "clamp(150px, 17vw, 220px)",
                     height: "clamp(310px, 36vw, 460px)",
                     zIndex: pos.z,
                     opacity: phase === "idle" ? 0 : isCenter || fanned ? 1 : 0.55,
                     transform: `translateX(-50%) translateX(${pos.x}) translateY(${pos.y}) rotate(${pos.rotate}deg) scale(${pos.scale})`,
-                    transition: `transform ${FAN_DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, opacity 0.45s ease ${delayMs}ms, z-index 0s linear 0.35s`,
+                    transition: `transform ${motionMs}ms ${ease} ${delayMs}ms, opacity 0.5s ${ease} ${delayMs}ms, z-index 0s linear ${motionMs * 0.35}ms`,
+                    willChange: "transform",
                   }}
                 >
                   <PhoneFrame
@@ -244,7 +252,7 @@ export default function PhoneFanSection({ className = "" }: PhoneFanSectionProps
           </div>
 
           {/* Mobile: 3 visible slots */}
-          <div className="relative mx-auto h-[360px] w-full max-w-[400px] sm:hidden">
+          <div className="relative mx-auto h-[360px] w-full max-w-[400px] overflow-hidden sm:hidden">
             {screenContent.map((screen, i) => {
               const slot = slotForScreen(i, active, count);
               if (fanned && (slot < 1 || slot > 3)) return null;
@@ -260,20 +268,23 @@ export default function PhoneFanSection({ className = "" }: PhoneFanSectionProps
                     z: isCenter ? 3 : 1,
                     scale: isCenter ? 1 : 0.92,
                   };
-              const distance = Math.abs(slot - CENTER_SLOT);
-              const delayMs = fanned ? distance * 90 : 0;
+              const delayMs =
+                phase === "fanning" ? Math.abs(slot - CENTER_SLOT) * 70 : 0;
 
               return (
                 <div
                   key={screen.alt}
-                  className="phone-fan-item absolute left-1/2 top-0 origin-bottom"
+                  className={`phone-fan-item absolute left-1/2 top-0 origin-bottom ${
+                    rotating ? "phone-swipe-move" : ""
+                  }`}
                   style={{
                     width: "155px",
                     height: "320px",
                     zIndex: pos.z,
                     opacity: phase === "idle" ? 0 : isCenter || fanned ? 1 : 0.45,
                     transform: `translateX(-50%) translateX(${pos.x}) rotate(${pos.rotate}deg) scale(${pos.scale})`,
-                    transition: `transform ${FAN_DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, opacity 0.45s ease ${delayMs}ms, z-index 0s linear 0.35s`,
+                    transition: `transform ${motionMs}ms ${ease} ${delayMs}ms, opacity 0.5s ${ease} ${delayMs}ms, z-index 0s linear ${motionMs * 0.35}ms`,
+                    willChange: "transform",
                   }}
                 >
                   <PhoneFrame
@@ -287,17 +298,20 @@ export default function PhoneFanSection({ className = "" }: PhoneFanSectionProps
           </div>
         </div>
 
-        <div
-          key={active}
-          className="mt-8 flex min-h-[7.5rem] w-full max-w-2xl flex-col items-center justify-start px-2 sm:mt-10 sm:min-h-[6.5rem]"
-        >
-          <p className="font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold tracking-tight text-ink">
-            <span className="text-brand">{centerScreen.number}</span>{" "}
-            {centerScreen.title}
-          </p>
-          <p className="mt-3 font-display text-[clamp(1.05rem,2.4vw,1.35rem)] font-medium leading-snug tracking-tight text-ink">
-            {centerScreen.description}
-          </p>
+        {/* Swipe description */}
+        <div className="relative mt-8 w-full max-w-2xl overflow-hidden px-2 sm:mt-10">
+          <div
+            key={`${active}-${swipeKey}`}
+            className="phone-desc-swipe flex min-h-[7.5rem] flex-col items-center justify-start sm:min-h-[6.5rem]"
+          >
+            <p className="font-display text-[clamp(1.5rem,3.5vw,2.25rem)] font-bold tracking-tight text-ink">
+              <span className="text-brand">{centerScreen.number}</span>{" "}
+              {centerScreen.title}
+            </p>
+            <p className="mt-3 font-display text-[clamp(1.05rem,2.4vw,1.35rem)] font-medium leading-snug tracking-tight text-ink">
+              {centerScreen.description}
+            </p>
+          </div>
         </div>
       </div>
 
@@ -307,9 +321,28 @@ export default function PhoneFanSection({ className = "" }: PhoneFanSectionProps
         .phone-fan-item:hover {
           filter: brightness(1.02);
         }
+
+        @keyframes phoneDescSwipeIn {
+          from {
+            opacity: 0;
+            transform: translateX(48px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+
+        .phone-desc-swipe {
+          animation: phoneDescSwipeIn ${SWIPE_MS}ms cubic-bezier(0.33, 1, 0.68, 1) both;
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .phone-fan-item {
             transition: none !important;
+          }
+          .phone-desc-swipe {
+            animation: none !important;
           }
         }
       `,

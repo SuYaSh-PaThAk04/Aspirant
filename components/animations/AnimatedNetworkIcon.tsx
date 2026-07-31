@@ -75,7 +75,7 @@ export function AnimatedNetworkIcon({
         dangerouslySetInnerHTML={{
           __html: `
         .network-hub-canvas {
-            --brand-color: #8236fd; 
+            --brand-color: #4f46e5; 
             --brand-glow: rgba(130, 54, 253, 0.4);
             --pipe-static: #f1f3f7;
             --flow-speed: 6s;
@@ -101,7 +101,7 @@ export function AnimatedNetworkIcon({
 
         .particle {
             position: absolute;
-            background: #8236fd;
+            background: #4f46e5;
             border-radius: 50%;
             opacity: 0.1;
             animation: float-particle 15s infinite linear;

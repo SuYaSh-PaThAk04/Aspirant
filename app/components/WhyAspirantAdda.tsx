@@ -71,7 +71,7 @@ export default function WhyAspirantAdda() {
           {/* Left - Image grid */}
           <div className="relative">
             {/* Glow */}
-            <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(circle at center, rgba(124,58,237,0.2) 0%, transparent 70%)', filter: 'blur(30px)' }} />
+            <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(circle at center, rgba(79,70,229,0.2) 0%, transparent 70%)', filter: 'blur(30px)' }} />
             <div className="relative z-10">
               <ImageGrid />
             </div>
@@ -79,7 +79,7 @@ export default function WhyAspirantAdda() {
 
           {/* Right - Content */}
           <div>
-            <div className="inline-block mb-4 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{ background: 'rgba(124,58,237,0.2)', color: 'var(--purple-glow)', border: '1px solid rgba(196,181,253,0.2)' }}>
+            <div className="inline-block mb-4 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase" style={{ background: 'rgba(79,70,229,0.2)', color: 'var(--purple-glow)', border: '1px solid rgba(165,180,252,0.2)' }}>
               Why us?
             </div>
             <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-4 leading-tight">
@@ -98,8 +98,8 @@ export default function WhyAspirantAdda() {
                   className="flex items-start gap-4 p-4 rounded-xl group cursor-pointer"
                   style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', transition: 'all 0.3s ease' }}
                   onMouseEnter={e => {
-                    (e.currentTarget as HTMLElement).style.background = 'rgba(124,58,237,0.12)';
-                    (e.currentTarget as HTMLElement).style.borderColor = 'rgba(196,181,253,0.2)';
+                    (e.currentTarget as HTMLElement).style.background = 'rgba(79,70,229,0.12)';
+                    (e.currentTarget as HTMLElement).style.borderColor = 'rgba(165,180,252,0.2)';
                   }}
                   onMouseLeave={e => {
                     (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)';
@@ -108,7 +108,7 @@ export default function WhyAspirantAdda() {
                 >
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-110 transition-transform"
-                    style={{ background: 'rgba(124,58,237,0.2)' }}
+                    style={{ background: 'rgba(79,70,229,0.2)' }}
                   >
                     {reason.icon}
                   </div>

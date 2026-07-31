@@ -2,8 +2,8 @@
 
 /**
  * Footer
- * Site-wide footer with brand title, social media icon links,
- * quick navigation links to sub-pages, and large decorative "SUCCEED" text.
+ * Dark brand-themed footer aligned with the Transform CTA —
+ * brand block, nav columns, and socials.
  */
 import React from "react";
 import Image from "next/image";
@@ -14,60 +14,107 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ className = "" }) => {
-  // Utilizing direct public folder string paths to prevent build errors
   const socialLinks = [
-    { href: "https://www.facebook.com/aspirantadda", alt: "Facebook", icon: "/logo/Social Icons.svg" },
-    { href: "https://x.com/aspirantadda", alt: "X (Twitter)", icon: "/logo/Social Icons-1.svg" },
-    { href: "https://www.instagram.com/aspirantadda", alt: "Instagram", icon: "/logo/Social Icons-2.svg" },
-    { href: "https://www.linkedin.com/company/aspirantadda", alt: "LinkedIn", icon: "/logo/Social Icons-3.svg" },
+    {
+      href: "https://www.facebook.com/aspirantadda",
+      alt: "Facebook",
+      icon: "/logo/Social Icons.svg",
+    },
+    {
+      href: "https://x.com/aspirantadda",
+      alt: "X (Twitter)",
+      icon: "/logo/Social Icons-1.svg",
+    },
+    {
+      href: "https://www.instagram.com/aspirantadda",
+      alt: "Instagram",
+      icon: "/logo/Social Icons-2.svg",
+    },
+    {
+      href: "https://www.linkedin.com/company/aspirantadda",
+      alt: "LinkedIn",
+      icon: "/logo/Social Icons-3.svg",
+    },
   ];
 
-  const quickLinks = [
-    { label: "Contact Us", href: "/contact" },
+  const exploreLinks = [
     { label: "About", href: "/about" },
+    { label: "Contact Us", href: "/contact" },
+    { label: "Courses", href: "/#courses" },
+  ];
+
+  const legalLinks = [
     { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms & Conditon", href: "/terms" }, // Kept spelling identical to layout mockups
+    { label: "Terms & Conditions", href: "/terms" },
   ];
 
   return (
     <footer
-      className={`relative w-full overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F4F0FF_10%,#D5CCFF_38%,#9D91FA_68%,#776CF2_100%)] text-black ${className}`}
+      className={`relative w-full overflow-hidden bg-[#1e1b4b] text-white ${className}`}
     >
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         .footer-link-text {
-          transition: transform 0.3s ease, color 0.3s ease;
+          transition: color 0.25s ease, transform 0.25s ease;
         }
         .footer-link-underline {
           transform: scaleX(0);
-          transition: transform 0.3s ease;
+          transition: transform 0.25s ease;
+          background: #a5b4fc;
         }
         @media (hover: hover) {
           .footer-link:hover .footer-link-text {
-            transform: translateY(-2px);
-            color: var(--brand);
+            transform: translateY(-1px);
+            color: #ffffff;
           }
           .footer-link:hover .footer-link-underline {
             transform: scaleX(1);
           }
+          .footer-social:hover {
+            transform: translateY(-2px);
+            background: #ffffff;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+          }
         }
         .footer-link:active .footer-link-text,
         .footer-link:focus .footer-link-text {
-          color: var(--brand);
+          color: #ffffff;
         }
         .footer-link:active .footer-link-underline,
         .footer-link:focus .footer-link-underline {
           transform: scaleX(1);
         }
-      `}} />
-      <div className="mx-auto w-full max-w-[1280px] px-6 pt-16 md:px-12 md:pt-20 lg:px-16 lg:pt-24">
-        <div className="flex flex-col items-center text-center md:flex-row md:items-start md:justify-between md:text-left">
-          <div className="flex flex-col items-center md:items-start">
-            <p className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-ink md:text-4xl lg:text-5xl">
+      `,
+        }}
+      />
+
+      {/* Soft brand glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full blur-3xl"
+        style={{ background: "rgba(79,70,229,0.35)" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-20 bottom-24 h-80 w-80 rounded-full blur-3xl"
+        style={{ background: "rgba(129,140,248,0.22)" }}
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pt-12 pb-2 md:px-12 md:pt-14 lg:px-16 lg:pt-16">
+        <div className="grid grid-cols-1 gap-10 pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:pb-12">
+          {/* Brand */}
+          <div className="flex flex-col items-center text-center sm:col-span-2 sm:items-start sm:text-left lg:col-span-5">
+            <p className="font-display text-3xl font-semibold leading-[1.05] tracking-tight text-white md:text-4xl">
               Aspirant
               <br />
               Adda
             </p>
-            <div className="mt-6 flex items-center gap-5 md:mt-8">
+            <p className="mt-3 max-w-[340px] font-body text-sm leading-relaxed text-white/70 md:text-[0.95rem]">
+              Your community for serious exam prep — doubts solved, progress
+              tracked, and mentors who actually care.
+            </p>
+            <div className="mt-6 flex items-center gap-3">
               {socialLinks.map((social) => (
                 <a
                   key={social.alt}
@@ -75,57 +122,91 @@ export const Footer: React.FC<FooterProps> = ({ className = "" }) => {
                   aria-label={`Follow Aspirant Adda on ${social.alt}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-transform hover:scale-110 hover:opacity-80"
+                  className="footer-social inline-flex h-10 w-10 items-center justify-center rounded-full bg-white transition-all duration-300"
                 >
                   <Image
                     src={social.icon}
                     alt={social.alt}
-                    width={24}
-                    height={24}
-                    className="h-6 w-6 object-contain md:h-7 md:w-7"
+                    width={18}
+                    height={18}
+                    className="h-[18px] w-[18px] object-contain"
                   />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Right Column: Quick Links */}
-          <ul className="mt-10 flex flex-col items-center space-y-3 md:mt-0 md:items-end md:space-y-4 w-full md:w-auto text-center md:text-right">
-            {quickLinks.map((link) => (
-              <li key={link.label} className="w-full md:w-auto">
-                <Link
-                  href={link.href}
-                  className="footer-link group relative block w-fit mx-auto md:ml-auto md:mr-0 py-1 text-base font-medium text-black text-center md:text-right"
-                >
-                  <span className="footer-link-text relative z-10 inline-block">
-                    {link.label}
-                  </span>
-                  <span className="footer-link-underline absolute bottom-0 left-0 h-[2px] w-full origin-center bg-[var(--brand)] md:origin-right" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+          {/* Explore */}
+          <div className="flex flex-col items-center sm:items-start lg:col-span-2 lg:col-start-7">
+            <p className="mb-4 font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-[#a5b4fc]">
+              Explore
+            </p>
+            <ul className="flex flex-col items-center space-y-3 sm:items-start">
+              {exploreLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="footer-link group relative block w-fit py-0.5 text-[0.95rem] font-medium text-white/80"
+                  >
+                    <span className="footer-link-text relative z-10 inline-block">
+                      {link.label}
+                    </span>
+                    <span className="footer-link-underline absolute bottom-0 left-0 h-px w-full origin-left" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        {/* =========================================
-            MIDDLE: GIANT "SUCCEED" TEXT
-        ========================================= */}
-        <div className="mt-16 flex w-full justify-center md:mt-24 lg:mt-28">
-          <span className="select-none text-center !text-[14vw] sm:!text-[14vw] font-bold uppercase leading-[0.75] tracking-wide text-white/50 lg:!text-[14.371rem] block" role="presentation" aria-hidden="true">
-            SUCCEED
-          </span>
+          {/* Legal */}
+          <div className="flex flex-col items-center sm:items-start lg:col-span-2">
+            <p className="mb-4 font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-[#a5b4fc]">
+              Legal
+            </p>
+            <ul className="flex flex-col items-center space-y-3 sm:items-start">
+              {legalLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="footer-link group relative block w-fit py-0.5 text-[0.95rem] font-medium text-white/80"
+                  >
+                    <span className="footer-link-text relative z-10 inline-block">
+                      {link.label}
+                    </span>
+                    <span className="footer-link-underline absolute bottom-0 left-0 h-px w-full origin-left" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Connect */}
+          <div className="flex flex-col items-center sm:items-start lg:col-span-2">
+            <p className="mb-4 font-body text-[11px] font-semibold uppercase tracking-[0.16em] text-[#a5b4fc]">
+              Connect
+            </p>
+            <a
+              href="mailto:oyeaspirantadda@gmail.com"
+              className="footer-link group relative block w-fit py-0.5 text-[0.95rem] font-medium text-white/80"
+            >
+              <span className="footer-link-text relative z-10 inline-block">
+                oyeaspirantadda@gmail.com
+              </span>
+              <span className="footer-link-underline absolute bottom-0 left-0 h-px w-full origin-left" />
+            </a>
+            <p className="mt-3 max-w-[210px] text-center font-body text-xs leading-relaxed text-white/50 sm:text-left">
+              Built for aspirants across India.
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* =========================================
-          BOTTOM: COPYRIGHT SECTION
-      ========================================= */}
-      {/* The border-t is applied only on mobile matching the screenshot line */}
-      <div className="relative z-10 w-full border-t border-white/40 md:border-transparent">
-        <div className="mx-auto flex w-full max-w-[1280px] justify-center pb-6 pt-4 md:pb-8">
-          <p className="text-xs text-white/80 md:text-sm">
-            © 2025 Aspirant Adda | India
+      <div className="relative z-10 w-full border-t border-white/10">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center justify-between gap-2 px-6 py-4 sm:flex-row md:px-12 lg:px-16">
+          <p className="text-xs text-white/55 md:text-sm">
+            © 2026 Aspirant Adda · India
           </p>
+          <p className="text-xs text-white/45">Prep smarter. Rise higher.</p>
         </div>
       </div>
     </footer>

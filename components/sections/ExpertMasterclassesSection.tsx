@@ -248,31 +248,43 @@ export const ExpertMasterclassesSection: React.FC<
     `h-12 w-full rounded-xl border px-4 text-base text-ink placeholder:text-ink-subtle focus:outline-none transition-all duration-200 ${
       hasError
         ? "border-red-500 bg-red-50/10 focus:border-red-500"
-        : "border-box-border bg-box-bg/50 focus:border-[var(--brand)] focus:bg-white focus:shadow-[0_0_0_3px_rgba(134,122,255,0.15)]"
+        : "border-box-border bg-box-bg/50 focus:border-[var(--brand)] focus:bg-white focus:shadow-[0_0_0_3px_rgba(79,70,229,0.15)]"
     }`;
 
   return (
     <>
       <section
         ref={sectionRef}
-        className={`relative w-full overflow-hidden bg-[#b7b0f2] py-12 font-body md:py-16 lg:py-20 ${className}`}
+        className={`relative w-full overflow-hidden bg-[#f8f9ff] py-14 font-body md:py-16 lg:py-20 ${className}`}
       >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-64"
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 80% at 50% 0%, rgba(79,70,229,0.10) 0%, transparent 70%)",
+          }}
+        />
+
         <div className="relative z-10 w-full">
           <div
-            className="mx-auto mb-8 flex w-full max-w-[1240px] flex-col gap-4 px-6 sm:mb-10 lg:mb-12 lg:flex-row lg:items-start lg:justify-between"
+            className="mx-auto mb-10 flex w-full max-w-[1240px] flex-col gap-4 px-6 sm:mb-12 lg:mb-14 lg:flex-row lg:items-end lg:justify-between"
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? "translateY(0)" : "translateY(20px)",
               transition: "opacity 0.6s ease, transform 0.6s ease",
             }}
           >
-            <div className="max-w-[760px]">
+            <div className="max-w-[720px]">
+              <p className="mb-2 font-body text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+                Learn from the best
+              </p>
               <h2 className="font-display text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl lg:text-4xl">
                 Expert Masterclasses
               </h2>
-              <p className="mt-2 font-body text-sm font-normal leading-relaxed text-ink/80 sm:text-base lg:text-lg">
-                Live Masterclasses From Top Mentors To Bring More Clarity,
-                Direction, And Confidence To Your Preparation Journey.
+              <p className="mt-2 font-body text-sm font-normal leading-relaxed text-ink-muted sm:text-base lg:text-lg">
+                Live sessions from top mentors for clarity, direction, and
+                confidence in your prep.
               </p>
             </div>
 
@@ -285,7 +297,7 @@ export const ExpertMasterclassesSection: React.FC<
           </div>
 
           <div
-            className="em-marquee-wrap relative w-full overflow-hidden pb-4"
+            className="em-marquee-wrap relative w-full overflow-hidden pb-2"
             style={{
               opacity: visible ? 1 : 0,
               transform: visible ? "translateY(0)" : "translateY(24px)",
@@ -293,44 +305,55 @@ export const ExpertMasterclassesSection: React.FC<
             }}
           >
             <div
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-20"
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-28"
               style={{
                 background:
-                  "linear-gradient(90deg, #b7b0f2 0%, transparent 100%)",
+                  "linear-gradient(90deg, #f8f9ff 0%, transparent 100%)",
               }}
             />
             <div
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-20"
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-28"
               style={{
                 background:
-                  "linear-gradient(270deg, #b7b0f2 0%, transparent 100%)",
+                  "linear-gradient(270deg, #f8f9ff 0%, transparent 100%)",
               }}
             />
 
-            <div className="em-marquee flex w-max gap-4">
+            <div className="em-marquee flex w-max items-start gap-8 px-4 sm:gap-10">
               {extendedMentors.map((mentor, index) => (
                 <article
                   key={`marquee-${mentor.name}-${index}`}
-                  className="em-card flex w-[240px] shrink-0 flex-col rounded-xl bg-white p-4 shadow-sm sm:w-[260px] lg:w-[280px]"
+                  className="em-card group flex w-[180px] shrink-0 flex-col items-center text-center sm:w-[200px]"
                 >
-                  <div className="relative h-[200px] w-full overflow-hidden rounded-lg bg-box-bg lg:h-[240px]">
-                    <Image
-                      src={mentor.image}
-                      alt={mentor.name}
-                      fill
-                      sizes="(max-width: 640px) 240px, (max-width: 1024px) 260px, 280px"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                      priority={index < 4}
+                  {/* Circular portrait — crops away rectangular white photo bg */}
+                  <div className="relative h-[168px] w-[168px] sm:h-[188px] sm:w-[188px]">
+                    <div
+                      aria-hidden
+                      className="absolute inset-0 rounded-full"
+                      style={{
+                        background:
+                          "conic-gradient(from 210deg, #4f46e5, #a5b4fc, #4f46e5)",
+                        padding: "3px",
+                      }}
                     />
+                    <div className="absolute inset-[3px] overflow-hidden rounded-full bg-[#eef2ff] shadow-[0_12px_32px_rgba(79,70,229,0.18)]">
+                      <Image
+                        src={mentor.image}
+                        alt={mentor.name}
+                        fill
+                        sizes="188px"
+                        className="object-cover object-[center_12%] transition-transform duration-500 ease-out group-hover:scale-105"
+                        priority={index < 4}
+                      />
+                    </div>
                   </div>
-                  <div className="mt-4 text-center">
-                    <h3 className="font-display text-base font-bold leading-tight text-ink lg:text-lg">
-                      {mentor.name}
-                    </h3>
-                    <p className="mt-1 font-body text-sm font-medium text-ink-muted lg:mt-2">
-                      {mentor.role}
-                    </p>
-                  </div>
+
+                  <h3 className="mt-4 font-display text-base font-bold leading-tight tracking-tight text-ink sm:text-lg">
+                    {mentor.name}
+                  </h3>
+                  <p className="mt-1 max-w-[11rem] font-body text-sm font-medium leading-snug text-brand">
+                    {mentor.role}
+                  </p>
                 </article>
               ))}
             </div>
@@ -540,12 +563,11 @@ export const ExpertMasterclassesSection: React.FC<
         }
 
         .em-card {
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .em-card:hover {
           transform: translateY(-6px);
-          box-shadow: 0 16px 40px rgba(60, 50, 160, 0.18);
         }
 
         @keyframes em-fade-in {

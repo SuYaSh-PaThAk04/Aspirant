@@ -81,8 +81,8 @@ export function PipelineAnimation() {
         dangerouslySetInnerHTML={{
           __html: `
         .pipeline-container {
-            --brand-color: #8236fd; 
-            --brand-glow: #a78bfa;
+            --brand-color: #4f46e5; 
+            --brand-glow: #818cf8;
             --flow-speed: 6s;
             position: relative;
             width: 500px;
