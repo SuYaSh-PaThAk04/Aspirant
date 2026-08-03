@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import Navbar from "@/app/components/Navbar";
 import { Footer } from "@/components/layouts/Footer";
 import { WhatsAppFloat } from "@/components/marketing/WhatsAppFloat";
@@ -13,28 +15,115 @@ export const metadata: Metadata = {
   },
 };
 
-const pillars = [
+const threeLs = [
   {
-    title: "Community First",
-    description:
-      "We believe in the power of community-driven learning where aspirants support each other through their preparation journey.",
+    title: "Loneliness",
+    dot: "#facc15",
+    stat: "70%",
+    statLabel: "people between 19-29 yrs of age report anxiety",
+    description: (
+      <>
+        Many <strong>aspirants</strong> feel lonely during exam prep. This
+        chronic loneliness increases risks of{" "}
+        <strong>depression, anxiety,</strong> and{" "}
+        <strong>unhealthy behaviors.</strong>
+      </>
+    ),
   },
   {
-    title: "Excellence",
-    description:
-      "We strive to provide the best platform for meaningful discussions, doubt-solving, and knowledge exchange.",
+    title: "Learning Gap",
+    dot: "#6366f1",
+    stat: "90%",
+    statLabel: "students do not receive mentorship",
+    description: (
+      <>
+        Most aspirants <strong>struggle</strong> to find proper guidance due to
+        a <strong>fragmented course-selling marketplace</strong> and{" "}
+        <strong>trust issues</strong> stemming from manufactured influence.
+      </>
+    ),
   },
-];
+  {
+    title: "Livelihood",
+    dot: "#22c55e",
+    stat: "51%",
+    statLabel: "of Graduates not Employable",
+    description: (
+      <>
+        Most of <strong>Plan B learners</strong> in India are not{" "}
+        <strong>job ready</strong>, highlighting a major{" "}
+        <strong>upskilling gap</strong>.
+      </>
+    ),
+  },
+] as const;
 
 const standFor = [
-  "Our mission is to connect aspirants across India through meaningful discussions, doubt-solving, and knowledge exchange.",
-  "We believe that collaborative learning and community-driven support can enhance your exam journey and boost your confidence.",
-  "With features like 1:1 doubt solving, debate rooms, study pods, and topic-specific communities, Aspirant Adda empowers you to prepare smarter.",
-  "We are not just a platform — we are a movement where learning becomes social, fun, and impactful.",
-  "Whether you're studying in Delhi or a small town in Bihar, you're not alone — Aspirant Adda bridges the gap.",
-  "We are committed to maintaining a positive, authentic, and value-driven space where every aspirant finds a voice.",
-  "Join us and be part of a new way of preparation — by the aspirants, for the aspirants.",
+  "We're building a digital operating system for India's Aspirant Economy—connecting aspirants with the community, guidance, and opportunities they need to succeed.",
+  "From social learning and AI-powered preparation to study tools and career opportunities, Aspirant Adda exists to solve three challenges every aspirant faces: Loneliness, Learning Gap, and Livelihood.",
 ];
+
+function WarningIcon() {
+  return (
+    <span
+      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#4f46e5] text-white"
+      aria-hidden
+    >
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
+        <path d="M8 1.5 1.5 13.5h13L8 1.5Zm0 3.2c.4 0 .7.35.66.75l-.3 3.4a.66.66 0 0 1-1.32 0l-.3-3.4A.67.67 0 0 1 8 4.7Zm0 7.05a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7Z" />
+      </svg>
+    </span>
+  );
+}
+
+function ThreeLCard({
+  title,
+  dot,
+  stat,
+  statLabel,
+  description,
+}: {
+  title: string;
+  dot: string;
+  stat: string;
+  statLabel: string;
+  description: ReactNode;
+}) {
+  return (
+    <div className="relative">
+      <div
+        aria-hidden
+        className="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-xl bg-[#c7d2fe]"
+      />
+      <div className="relative rounded-xl border border-[#e0e7ff] bg-white p-4 sm:p-5">
+        <div className="mb-3 flex items-center gap-2">
+          <WarningIcon />
+          <h3 className="font-display text-base font-bold text-ink sm:text-lg">
+            {title}
+          </h3>
+          <span
+            className="h-2.5 w-2.5 shrink-0 rounded-full"
+            style={{ backgroundColor: dot }}
+            aria-hidden
+          />
+        </div>
+        <div className="grid grid-cols-[auto_1fr] gap-3 sm:gap-4">
+          <div className="min-w-[4.5rem] sm:min-w-[5.5rem]">
+            <p className="font-display text-3xl font-bold leading-none text-ink sm:text-4xl">
+              {stat}
+            </p>
+            <p className="mt-1.5 max-w-[7.5rem] font-body text-[0.65rem] leading-snug text-ink/60 sm:text-xs">
+              {statLabel}
+            </p>
+          </div>
+          <p className="font-body text-xs leading-relaxed text-ink/70 sm:text-[0.8125rem]">
+            {description}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -82,58 +171,72 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
                 <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                  Our <span className="text-[#4f46e5]">Mission</span>
+                  Who we <span className="text-[#4f46e5]">are?</span>
                 </h2>
                 <p className="mt-5 font-body text-base leading-relaxed text-ink/70 sm:text-lg">
-                  Aspirant Adda is India&apos;s first peer-to-peer learning
-                  community designed exclusively for UPSC and other competitive
-                  exam aspirants. We bridge the gap between aspirants across the
-                  country, creating a supportive ecosystem for collaborative
-                  learning.
+                  Founded by Himanshu Poswal and Tushar Singla, Aspirant Adda is
+                  India&apos;s first social platform built exclusively for
+                  aspirants. Our mission is simple — to ensure that no aspirant
+                  prepares alone.
                 </p>
               </div>
 
-              <div
-                className="relative flex min-h-[240px] items-center justify-center overflow-hidden rounded-[1.75rem] sm:min-h-[280px]"
-                style={{
-                  background:
-                    "linear-gradient(145deg, #eef2ff 0%, #c7d2fe 50%, #818cf8 100%)",
-                }}
-              >
-                <div
-                  aria-hidden
-                  className="absolute inset-0 opacity-40"
-                  style={{
-                    backgroundImage:
-                      "radial-gradient(circle at 30% 40%, rgba(255,255,255,0.55), transparent 55%)",
-                  }}
-                />
-                <p className="relative z-10 max-w-[220px] text-center font-display text-2xl font-bold leading-snug text-[#1e1b4b] sm:text-3xl">
-                  By aspirants,
-                  <br />
-                  for aspirants.
+              <div>
+                <div className="relative min-h-[240px] overflow-hidden rounded-[1.75rem] sm:min-h-[280px]">
+                  <Image
+                    src="/founder/founder.jpeg"
+                    alt="Founders of Aspirant Adda — Himanshu Poswal and Tushar Singla"
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    priority
+                  />
+                </div>
+                <p className="mt-4 text-center font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
+                  Meet the <span className="text-[#4f46e5]">Founders</span>
                 </p>
               </div>
             </div>
 
-            {/* Pillars */}
-            <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-              {pillars.map((pillar, index) => (
-                <div
-                  key={pillar.title}
-                  className="rounded-[1.5rem] border border-[#4f46e5]/12 bg-[#f8f9ff] p-7 sm:p-8"
-                >
-                  <span className="font-display text-sm font-bold tracking-wide text-[#4f46e5]">
-                    0{index + 1}
-                  </span>
-                  <h3 className="mt-3 font-display text-xl font-bold text-ink">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 font-body text-[0.95rem] leading-relaxed text-ink/65">
-                    {pillar.description}
-                  </p>
+            {/* 3Ls */}
+            <div className="relative mt-16 overflow-hidden rounded-[1.75rem] bg-[#f4f5ff] px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#c7d2fe]/70"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full border border-[#c7d2fe]/50"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute right-8 top-8 h-28 w-28 rounded-full border border-[#c7d2fe]/40"
+              />
+
+              <h2 className="relative text-center font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[2rem]">
+                3Ls To Know Why Indian Exam Aspirants are Struggling?
+              </h2>
+
+              <div className="relative mt-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-[1fr_minmax(200px,260px)_1fr] lg:gap-5">
+                <div className="flex flex-col gap-5">
+                  <ThreeLCard {...threeLs[0]} />
+                  <ThreeLCard {...threeLs[1]} />
                 </div>
-              ))}
+
+                <div className="relative mx-auto aspect-square w-full max-w-[260px] overflow-hidden rounded-2xl bg-ink shadow-lg lg:max-w-none">
+                  <Image
+                    src="/about/3ls-aspirant.jpg"
+                    alt="Stressed exam aspirant studying late with a tall stack of books"
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 260px, 260px"
+                  />
+                </div>
+
+                <div className="lg:flex lg:items-center">
+                  <ThreeLCard {...threeLs[2]} />
+                </div>
+              </div>
             </div>
 
             {/* What we stand for */}

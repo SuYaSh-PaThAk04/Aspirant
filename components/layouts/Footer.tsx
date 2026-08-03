@@ -14,26 +14,34 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ className = "" }) => {
+  const whatsappMessage = encodeURIComponent(
+    "Hey i need help regurading aspirant adda website",
+  );
+
   const socialLinks = [
     {
-      href: "https://www.facebook.com/aspirantadda",
-      alt: "Facebook",
-      icon: "/logo/Social Icons.svg",
+      href: `https://wa.me/917011596808?text=${whatsappMessage}`,
+      alt: "WhatsApp",
+      icon: "/logo/whatsapp.svg",
+      ariaLabel: "Chat on WhatsApp at +91 70115 96808",
     },
     {
-      href: "https://x.com/aspirantadda",
+      href: "https://x.com/AspirantAdda_",
       alt: "X (Twitter)",
       icon: "/logo/Social Icons-1.svg",
+      ariaLabel: "Follow Aspirant Adda on X",
     },
     {
       href: "https://www.instagram.com/aspirantadda",
       alt: "Instagram",
       icon: "/logo/Social Icons-2.svg",
+      ariaLabel: "Follow Aspirant Adda on Instagram",
     },
     {
-      href: "https://www.linkedin.com/company/aspirantadda",
+      href: "https://www.linkedin.com/company/aspirant-adda/posts/?feedView=all",
       alt: "LinkedIn",
       icon: "/logo/Social Icons-3.svg",
+      ariaLabel: "Follow Aspirant Adda on LinkedIn",
     },
   ];
 
@@ -119,7 +127,7 @@ export const Footer: React.FC<FooterProps> = ({ className = "" }) => {
                 <a
                   key={social.alt}
                   href={social.href}
-                  aria-label={`Follow Aspirant Adda on ${social.alt}`}
+                  aria-label={social.ariaLabel}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer-social inline-flex h-10 w-10 items-center justify-center rounded-full bg-white transition-all duration-300"
@@ -191,6 +199,17 @@ export const Footer: React.FC<FooterProps> = ({ className = "" }) => {
             >
               <span className="footer-link-text relative z-10 inline-block">
                 oyeaspirantadda@gmail.com
+              </span>
+              <span className="footer-link-underline absolute bottom-0 left-0 h-px w-full origin-left" />
+            </a>
+            <a
+              href={`https://wa.me/917011596808?text=${whatsappMessage}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link group relative mt-3 block w-fit py-0.5 text-[0.95rem] font-medium text-white/80"
+            >
+              <span className="footer-link-text relative z-10 inline-block">
+                +91 70115 96808
               </span>
               <span className="footer-link-underline absolute bottom-0 left-0 h-px w-full origin-left" />
             </a>

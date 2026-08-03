@@ -220,19 +220,24 @@ export const ExpertMasterclassesSection: React.FC<
     },
     {
       name: "Atish Mathur",
-      role: "10+ Year Experience Educator",
+      role: "10+ Year Experience Polity Expert",
       image: "/mentors/mentor4.png",
     },
     {
       name: "Subha Ranjan",
-      role: "PSIR",
+      role: "PSIR Expert",
       image: "/mentors/mentor2.png",
     },
     {
       name: "Parveen Kaswan",
-      role: "Forest Officer",
+      role: "IFS Indian Forest Service",
       image: "/mentors/mentor1.png",
     },
+    {
+      name: "Maj. Gen. G D Bakshi",
+      role: "Combat veteran,Phd in Strategic Studies",
+      image: "/mentors/mentor5.png",
+    }
   ];
 
   const extendedMentors = [
