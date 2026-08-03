@@ -214,7 +214,7 @@ export default function AboutPage() {
               />
 
               <h2 className="relative text-center font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl lg:text-[2rem]">
-                3Ls To Know Why Indian Exam Aspirants are Struggling?
+                3Ls To Know Why Indian Aspirants are Struggling?
               </h2>
 
               <div className="relative mt-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-[1fr_minmax(200px,260px)_1fr] lg:gap-5">
@@ -225,7 +225,7 @@ export default function AboutPage() {
 
                 <div className="relative mx-auto aspect-square w-full max-w-[260px] overflow-hidden rounded-2xl bg-ink shadow-lg lg:max-w-none">
                   <Image
-                    src="/about/3ls-aspirant.jpg"
+                    src="/founder/mission.png"
                     alt="Stressed exam aspirant studying late with a tall stack of books"
                     fill
                     className="object-cover object-center"
