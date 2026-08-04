@@ -3,7 +3,7 @@ import { Poppins, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Aspirant Adda – India's First Social-Marketplace for Exam Aspirants",
+  title: "Aspirant Adda – India's First Social-Marketplace for  Aspirants",
   description:
     "Connect, learn, and grow with 50,000+ aspirants preparing for UPSC, SSC, Railways and more.",
 };
