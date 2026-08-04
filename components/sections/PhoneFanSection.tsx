@@ -16,7 +16,7 @@ const CENTER_SLOT = 2;
 
 const screenContent = [
   {
-    src: "/mobile-screens/home.png",
+    src: '/Hero-images/Mi-Mob.png',
     alt: "Home feed screen",
     number: "1.",
     title: "Home Feed",

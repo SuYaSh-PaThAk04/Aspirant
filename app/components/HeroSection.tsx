@@ -5,16 +5,14 @@ import { useEffect, useRef } from "react";
 /**
  * Side décor for hero — calm float, kept clear of headline + phones.
  * Objects with black baked backgrounds use mix-blend screen.
+ * Mobile: small edge floaters only (no text overlap). Desktop sizes via md+.
  */
 const floaters = [
-  // LEFT cluster (replaces old Left-Fig)
+  // LEFT cluster — tops via class so mobile can sit at edges, clear of copy
   {
     src: "/language/laptop.png",
     alt: "Laptop",
-    className: "hidden md:block",
-    left: "2%",
-    top: "26%",
-    width: 150,
+    className: "left-[3%] top-[12%] w-[56px] sm:w-[72px] md:left-[2%] md:top-[26%] md:w-[150px]",
     delay: "0s",
     duration: "6.8s",
     rotate: "-8deg",
@@ -25,10 +23,8 @@ const floaters = [
   {
     src: "/language/hat.png",
     alt: "Graduation hat",
-    className: "hidden lg:block",
-    left: "11%",
-    top: "18%",
-    width: 78,
+    className:
+      "left-[4%] top-[22%] w-[36px] sm:w-[48px] md:left-[11%] md:top-[18%] md:w-[78px]",
     delay: "1.1s",
     duration: "7.4s",
     rotate: "12deg",
@@ -39,10 +35,7 @@ const floaters = [
   {
     src: "/language/Hindi.png",
     alt: "Aspirant Adda in Hindi",
-    className: "hidden xl:block",
-    left: "3%",
-    top: "48%",
-    width: 130,
+    className: "hidden left-[3%] top-[48%] w-[130px] xl:block",
     delay: "0.5s",
     duration: "8s",
     rotate: "-4deg",
@@ -54,10 +47,7 @@ const floaters = [
   {
     src: "/language/Tamil.png",
     alt: "Aspirant Adda in Tamil",
-    className: "hidden xl:block",
-    left: "9%",
-    top: "58%",
-    width: 118,
+    className: "hidden left-[9%] top-[58%] w-[118px] xl:block",
     delay: "1.8s",
     duration: "7.6s",
     rotate: "3deg",
@@ -67,14 +57,12 @@ const floaters = [
     blend: true,
   },
 
-  // RIGHT cluster (replaces old Right-Fig)
+  // RIGHT cluster
   {
     src: "/language/book.png",
     alt: "Book",
-    className: "hidden md:block",
-    right: "2%",
-    top: "24%",
-    width: 140,
+    className:
+      "right-[3%] top-[14%] w-[52px] sm:w-[68px] md:right-[2%] md:top-[24%] md:w-[140px]",
     delay: "0.4s",
     duration: "7s",
     rotate: "6deg",
@@ -86,10 +74,8 @@ const floaters = [
   {
     src: "/language/Pen.png",
     alt: "Pen",
-    className: "hidden lg:block",
-    right: "12%",
-    top: "16%",
-    width: 64,
+    className:
+      "right-[4%] top-[24%] w-[30px] sm:w-[40px] md:right-[12%] md:top-[16%] md:w-[64px]",
     delay: "1.4s",
     duration: "6.5s",
     rotate: "-18deg",
@@ -101,10 +87,7 @@ const floaters = [
   {
     src: "/language/English.png",
     alt: "Aspirant Adda in English",
-    className: "hidden xl:block",
-    right: "2%",
-    top: "46%",
-    width: 140,
+    className: "hidden right-[2%] top-[46%] w-[140px] xl:block",
     delay: "0.8s",
     duration: "7.8s",
     rotate: "4deg",
@@ -116,10 +99,7 @@ const floaters = [
   {
     src: "/language/Marathi.png",
     alt: "Aspirant Adda in Marathi",
-    className: "hidden xl:block",
-    right: "8%",
-    top: "56%",
-    width: 120,
+    className: "hidden right-[8%] top-[56%] w-[120px] xl:block",
     delay: "1.6s",
     duration: "8.2s",
     rotate: "-3deg",
@@ -167,10 +147,6 @@ export default function HeroSection() {
           key={item.src}
           className={`hero-floater pointer-events-none absolute z-[5] ${item.className}`}
           style={{
-            left: "left" in item ? item.left : undefined,
-            right: "right" in item ? item.right : undefined,
-            top: item.top,
-            width: item.width,
             ["--hero-rot" as string]: item.rotate,
             ["--hero-swing" as string]: item.swing,
             ["--hero-x" as string]: item.x,
@@ -182,8 +158,8 @@ export default function HeroSection() {
           <Image
             src={item.src}
             alt={item.alt}
-            width={item.width * 2}
-            height={item.width * 2}
+            width={300}
+            height={300}
             className="h-auto w-full select-none object-contain"
             style={{
               filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.35))",
@@ -242,16 +218,13 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div
-        className="relative z-20 mx-auto mt-auto hidden w-full max-w-5xl items-center justify-center gap-6 px-4 md:flex"
-        style={{ marginBottom: "-210px" }}
-      >
+      <div className="relative z-20 mx-auto -mb-[90px] mt-8 flex w-full max-w-5xl items-end justify-center gap-2 px-3 sm:mt-10 sm:gap-4 md:-mb-[210px] md:mt-auto md:gap-6 md:px-4">
         <div
           className="relative"
-          style={{ width: "clamp(160px, 22vw, 260px)" }}
+          style={{ width: "clamp(88px, 22vw, 260px)" }}
         >
           <div
-            className="overflow-hidden rounded-[2.5rem] bg-black p-[6px]"
+            className="overflow-hidden rounded-[1.25rem] bg-black p-[3px] sm:rounded-[1.75rem] sm:p-[4px] md:rounded-[2.5rem] md:p-[6px]"
             style={{ transform: "translateY(10px)" }}
           >
             <Image
@@ -259,17 +232,17 @@ export default function HeroSection() {
               alt="Webinars Screen"
               width={260}
               height={640}
-              className="h-auto w-full rounded-[2rem]"
+              className="h-auto w-full rounded-[1rem] sm:rounded-[1.4rem] md:rounded-[2rem]"
             />
           </div>
         </div>
 
         <div
           className="relative z-10"
-          style={{ width: "clamp(180px, 26vw, 320px)" }}
+          style={{ width: "clamp(108px, 26vw, 320px)" }}
         >
           <div
-            className="overflow-hidden rounded-[2.5rem] bg-black p-[6px]"
+            className="overflow-hidden rounded-[1.25rem] bg-black p-[3px] sm:rounded-[1.75rem] sm:p-[4px] md:rounded-[2.5rem] md:p-[6px]"
             style={{
               boxShadow:
                 "0 40px 100px rgba(0,0,0,0.6), 0 0 40px rgba(79,70,229,0.25)",
@@ -277,21 +250,21 @@ export default function HeroSection() {
             }}
           >
             <Image
-              src="/Hero-images/Mi-Mob.jpg"
+              src="/Hero-images/Mi-Mob.png"
               alt="Home Feed Screen"
               width={320}
               height={640}
-              className="h-auto w-full rounded-[2rem]"
+              className="h-auto w-full rounded-[1rem] sm:rounded-[1.4rem] md:rounded-[2rem]"
             />
           </div>
         </div>
 
         <div
           className="relative"
-          style={{ width: "clamp(160px, 22vw, 260px)" }}
+          style={{ width: "clamp(88px, 22vw, 260px)" }}
         >
           <div
-            className="overflow-hidden rounded-[2.5rem] bg-black p-[6px]"
+            className="overflow-hidden rounded-[1.25rem] bg-black p-[3px] sm:rounded-[1.75rem] sm:p-[4px] md:rounded-[2.5rem] md:p-[6px]"
             style={{ transform: "translateY(10px)" }}
           >
             <Image
@@ -299,7 +272,7 @@ export default function HeroSection() {
               alt="Courses Screen"
               width={260}
               height={640}
-              className="h-auto w-full rounded-[2rem]"
+              className="h-auto w-full rounded-[1rem] sm:rounded-[1.4rem] md:rounded-[2rem]"
             />
           </div>
         </div>
