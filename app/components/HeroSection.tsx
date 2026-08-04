@@ -203,18 +203,22 @@ export default function HeroSection() {
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <button
+          <a
+            href="https://play.google.com/store/apps/details?id=in.aspirantadda.app"
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-2 rounded-full px-8 py-3.5 text-base font-semibold text-gray-900 transition-all duration-200 hover:scale-105 hover:shadow-2xl"
             style={{ background: "white" }}
           >
             <span>→</span> Join Now
-          </button>
-          <button
+          </a>
+          <a
+            href="/#become-mentor"
             className="flex items-center gap-2 rounded-full px-8 py-3.5 text-base font-semibold text-white transition-all duration-200 hover:bg-white/10"
             style={{ background: "transparent", border: "none" }}
           >
             <span>→</span> Become a Mentor
-          </button>
+          </a>
         </div>
       </div>
 

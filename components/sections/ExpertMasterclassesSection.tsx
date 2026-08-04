@@ -192,6 +192,28 @@ export const ExpertMasterclassesSection: React.FC<
     setSubmitError("");
   };
 
+  const closeMentorScreen = React.useCallback(() => {
+    setShowMentorScreen(false);
+    if (window.location.hash === "#become-mentor") {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
+  }, []);
+
+  React.useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash === "#become-mentor") {
+        setShowMentorScreen(true);
+      }
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
+
   React.useEffect(() => {
     if (showMentorScreen) {
       document.body.style.overflow = "hidden";
@@ -259,6 +281,7 @@ export const ExpertMasterclassesSection: React.FC<
   return (
     <>
       <section
+        id="become-mentor"
         ref={sectionRef}
         className={`relative w-full overflow-hidden bg-[#f8f9ff] py-14 font-body md:py-16 lg:py-20 ${className}`}
       >
@@ -293,7 +316,13 @@ export const ExpertMasterclassesSection: React.FC<
               </p>
             </div>
 
-            <Button variant="outline" onClick={() => setShowMentorScreen(true)}>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setShowMentorScreen(true);
+                window.history.replaceState(null, "", "#become-mentor");
+              }}
+            >
               Become A Mentor
               <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">
                 →
@@ -384,7 +413,7 @@ export const ExpertMasterclassesSection: React.FC<
               </div>
               <Button
                 variant="outline"
-                onClick={() => setShowMentorScreen(false)}
+                onClick={closeMentorScreen}
                 className="shrink-0 whitespace-nowrap"
               >
                 ← Back
